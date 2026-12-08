@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .a {
+      position: relative;
+      background-color: darkblue;
+      left: 200px;
+      top: 200px;
+      width: 800px;
+      height: 400px;
+    }
+
+    .b {
+      position: absolute;
+      left: 200px;
+      width: 0;
+      height: 0;
+      border-right: 400px solid rgb(201, 201, 4);
+      border-bottom: 400px solid transparent;
+    }
+
+    .c {
+      position: absolute;
+      left: 125px;
+      width: 100px;
+      height: 100px;
+      background-color: rgb(255, 255, 255);
+      clip-path: polygon(50% 0%,
+          61% 35%,
+          98% 35%,
+          68% 57%,
+          79% 91%,
+          50% 70%,
+          21% 91%,
+          32% 57%,
+          2% 35%,
+          39% 35%);
+      transform: rotate(0deg);
+    }
+
+    .d {
+      position: absolute;
+      left: 220px;
+      top: 100px;
+      width: 100px;
+      height: 100px;
+      background-color: rgb(255, 255, 255);
+      clip-path: polygon(50% 0%,
+          61% 35%,
+          98% 35%,
+          68% 57%,
+          79% 91%,
+          50% 70%,
+          21% 91%,
+          32% 57%,
+          2% 35%,
+          39% 35%);
+      transform: rotate(0deg);
+    }
+
+    .e {
+      position: absolute;
+      left: 320px;
+      top: 200px;
+      width: 100px;
+      height: 100px;
+      background-color: rgb(255, 255, 255);
+      clip-path: polygon(50% 0%,
+          61% 35%,
+          98% 35%,
+          68% 57%,
+          79% 91%,
+          50% 70%,
+          21% 91%,
+          32% 57%,
+          2% 35%,
+          39% 35%);
+      transform: rotate(0deg);
+
+    }
+
+    .f {
+      position: absolute;
+      left: 420px;
+      top: 300px;
+      width: 100px;
+      height: 100px;
+      background-color: rgb(255, 255, 255);
+      clip-path: polygon(50% 0%,
+          61% 35%,
+          98% 35%,
+          68% 57%,
+          79% 91%,
+          50% 70%,
+          21% 91%,
+          32% 57%,
+          2% 35%,
+          39% 35%);
+      transform: rotate(0deg);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="a">
+    <div class="b"></div>
+    <div class="c"></div>
+    <div class="d"></div>
+    <div class="e"></div>
+    <di class="f">
+  </div>
+
+  </div>
+
+</body>
+
+</html>

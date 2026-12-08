@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .a {
+      position: relative;
+      background-color: rgb(30, 139, 190);
+      width: 800px;
+      height: 400px;
+      border-left: 100px;
+      border-top: 100px;
+    }
+
+    .b {
+      position: absolute;
+      background-color: yellow;
+      width: 800px;
+      height: 100px;
+      top: 150px;
+    }
+
+    .c {
+      width: 0;
+      height: 0;
+      position: absolute;
+      border-left: 350px solid black;
+      border-top: 200px solid transparent;
+      border-bottom: 200px solid transparent;
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="a">
+    <div class="b">
+    </div>
+    <div class="c"></div>
+
+
+  </div>
+
+</body>
+
+</html>
