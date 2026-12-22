@@ -1,14 +1,663 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Skriptni jezici i web programiranje</title>
+  <style>
+    /* Osnovne varijable za boje i stil */
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --card-hover: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigacija */
+    nav {
+      background-color: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero sekcija (Naslovni dio) */
+    header {
+      text-align: center;
+      padding: 4.5rem 5% 3.5rem;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg-color) 70%);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+    }
+
+    /* Glavni sadržaj */
+    main {
+      max-width: 1100px;
+      width: 90%;
+      margin: 0 auto 4rem;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Mreža kartica za zadaće */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+
+    .status-done {
+      font-size: 0.75rem;
+      color: #4ade80;
+    }
+
+    .status-pending {
+      font-size: 0.75rem;
+      color: #facc15;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Gumb za otvaranje zadaće */
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-disabled {
+      background-color: #334155;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    /* Podnožje */
+    footer {
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Prilagodba za mobitele */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <h4><a href="./ispitna_css_position/index.html">Ispitna position</a></h4>
-</body>
+  <a href="../ispitna_css_position/">zadaca2</a>
+  <!DOCTYPE html>
+  <html lang="hr">
 
-</html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skriptni jezici i web programiranje</title>
+    <style>
+      /* Osnovne varijable za boje i stil */
+      :root {
+        --bg-color: #0f172a;
+        --card-bg: #1e293b;
+        --card-hover: #334155;
+        --accent: #38bdf8;
+        --accent-hover: #0284c7;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --border-color: #334155;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navigacija */
+      nav {
+        background-color: rgba(30, 41, 59, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+        padding: 1rem 5%;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.5px;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Hero sekcija (Naslovni dio) */
+      header {
+        text-align: center;
+        padding: 4.5rem 5% 3.5rem;
+        background: radial-gradient(circle at top, #1e293b 0%, var(--bg-color) 70%);
+      }
+
+      .badge {
+        display: inline-block;
+        background-color: rgba(56, 189, 248, 0.15);
+        color: var(--accent);
+        padding: 0.35rem 1rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+      }
+
+      header h1 {
+        font-size: 2.6rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(to right, #ffffff, #38bdf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      header p {
+        color: var(--text-muted);
+        max-width: 650px;
+        margin: 0 auto 2rem;
+        font-size: 1.1rem;
+      }
+
+      /* Glavni sadržaj */
+      main {
+        max-width: 1100px;
+        width: 90%;
+        margin: 0 auto 4rem;
+        flex: 1;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* Mreža kartica za zadaće */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.8rem;
+      }
+
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+        background-color: rgba(56, 189, 248, 0.15);
+        color: var(--accent);
+      }
+
+      .status-done {
+        font-size: 0.75rem;
+        color: #4ade80;
+      }
+
+      .status-pending {
+        font-size: 0.75rem;
+        color: #facc15;
+      }
+
+      .card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Gumb za otvaranje zadaće */
+      .btn {
+        display: inline-block;
+        text-align: center;
+        background-color: var(--accent);
+        color: #0f172a;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 0.65rem 1.2rem;
+        border-radius: 8px;
+        transition: background-color 0.2s;
+      }
+
+      .btn:hover {
+        background-color: var(--accent-hover);
+        color: #ffffff;
+      }
+
+      .btn-disabled {
+        background-color: #334155;
+        color: #94a3b8;
+        pointer-events: none;
+      }
+
+      /* Podnožje */
+      footer {
+        background-color: var(--card-bg);
+        border-top: 1px solid var(--border-color);
+        text-align: center;
+        padding: 1.5rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Prilagodba za mobitele */
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 2rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+
+    <nav>
+      <div class="logo">&lt;/&gt; WebProg Portal</div>
+      <ul class="nav-links">
+        <li><a href="#zadace">Zadaće</a></li>
+        <li><a href="#vjezbe">Laboratorijske vježbe</a></li>
+        <li><a href="#kontakt">Podaci o učeniku</a></li>
+      </ul>
+    </nav>
+
+    <!-- Naslovna sekcija -->
+    <header>
+      <span class="badge">Školska godina 2026./2027.</span>
+      <h1>Skriptni jezici i web programiranje</h1>
+      <p>Središnje mjesto za pregled domaćih zadaća, laboratorijskih vježbi i projekata iz područja HTML-a, CSS-a,
+        JavaScripta i baza podataka.</p>
+    </header>
+
+    <!-- Glavni sadržaj -->
+    <main>
+      <!-- Sekcija: Domaće zadaće -->
+      <h2 class="section-title" id="zadace">📁 Domaće zadaće</h2>
+      <div class="grid">
+
+        <!-- Kartica 1 -->
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <span class="tag">HTML & CSS</span>
+              <span class="status-done">● Predano</span>
+            </div>
+            <h3>Zadaća 1: Osobni životopis</h3>
+            <p>Izrada jednostavne web stranice koristeći osnovne HTML oznake, liste, tablice i vanjski CSS stil.</p>
+          </div>
+          <a href="../ispitna_css_position/" class="btn">Otvori zadaću →</a>
+        </div>
+
+        <!-- Kartica 2 -->
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <span class="tag">CSS Flexbox / Grid</span>
+              <span class="status-done">● Predano</span>
+            </div>
+            <h3>Zadaća 2: Responzivna galerija</h3>
+            <p>Kreiranje prilagodljive galerije fotografija koja mijenja raspored ovisno o veličini zaslona uređaja.</p>
+          </div>
+          <a href="../ispitna_css_position/" class="btn">Otvori zadaću →</a>
+        </div>
+
+        <!-- Kartica 3 -->
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <span class="tag">JavaScript</span>
+              <span class="status-pending">● U izradi</span>
+            </div>
+            <h3>Zadaća 3: Interaktivni kalkulator</h3>
+            <p>Implementacija osnovnih matematičkih operacija i manipulacija DOM elementima pomoću JavaScripta.</p>
+          </div>
+          <a href="zadaca3.html" class="btn">Otvori zadaću →</a>
+        </div>
+
+      </div>
+
+      <!-- Sekcija: Laboratorijske vježbe -->
+      <h2 class="section-title" id="vjezbe">💻 Laboratorijske vježbe</h2>
+      <div class="grid">
+
+        <!-- Kartica 4 -->
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <span class="tag">SQL / Baze</span>
+              <span class="status-done">● Završeno</span>
+            </div>
+            <h3>LV 8: Brisanje podataka (DELETE)</h3>
+            <p>Rad s tablicama ucenik i proizvod, normalizacija (1NF) i uvjetno brisanje zapisa u SQL-u.</p>
+          </div>
+          <a href="lv8.html" class="btn">Pogledaj rješenje →</a>
+        </div>
+
+        <!-- Kartica 5 -->
+        <div class="card">
+          <div>
+            <div class="card-header">
+              <span class="tag">Uskoro</span>
+              <span class="status-pending">● Zaključano</span>
+            </div>
+            <h3>LV 9: Povezivanje PHP-a i MySQL-a</h3>
+            <p>Prikaz podataka iz baze na web stranici pomoću skriptnog jezika PHP.</p>
+          </div>
+
+
+          <!-- Navigacijska traka -->
+          <nav>
+            <div class="logo">&lt;/&gt; WebProg Portal</div>
+            <ul class="nav-links">
+              <li><a href="#zadace">Zadaće</a></li>
+              <li><a href="#vjezbe">Laboratorijske vježbe</a></li>
+              <li><a href="#kontakt">Podaci o učeniku</a></li>
+            </ul>
+          </nav>
+
+          <!-- Naslovna sekcija -->
+          <header>
+            <span class="badge">Školska godina 2026./2027.</span>
+            <h1>Skriptni jezici i web programiranje</h1>
+            <p>Središnje mjesto za pregled domaćih zadaća, laboratorijskih vježbi i projekata iz područja HTML-a, CSS-a,
+              JavaScripta i baza podataka.</p>
+          </header>
+
+          <!-- Glavni sadržaj -->
+          <main>
+            <!-- Sekcija: Domaće zadaće -->
+            <h2 class="section-title" id="zadace">📁 Domaće zadaće</h2>
+            <div class="grid">
+
+              <!-- Kartica 1 -->
+              <div class="card">
+                <div>
+                  <div class="card-header">
+                    <span class="tag">HTML & CSS</span>
+                    <span class="status-done">● Predano</span>
+                  </div>
+                  <h3>Zadaća 1: Osobni životopis</h3>
+                  <p>Izrada jednostavne web stranice koristeći osnovne HTML oznake, liste, tablice i vanjski CSS stil.
+                  </p>
+                </div>
+                <a href="zadaca1.html" class="btn">Otvori zadaću →</a>
+              </div>
+
+              <!-- Kartica 2 -->
+              <div class="card">
+                <div>
+                  <div class="card-header">
+                    <span class="tag">CSS Flexbox / Grid</span>
+                    <span class="status-done">● Predano</span>
+                  </div>
+                  <h3>Zadaća 2: Responzivna galerija</h3>
+                  <p>Kreiranje prilagodljive galerije fotografija koja mijenja raspored ovisno o veličini zaslona
+                    uređaja.</p>
+                </div>
+                <a href="zadaca2.html" class="btn">Otvori zadaću →</a>
+              </div>
+
+              <!-- Kartica 3 -->
+              <div class="card">
+                <div>
+                  <div class="card-header">
+                    <span class="tag">JavaScript</span>
+                    <span class="status-pending">● U izradi</span>
+                  </div>
+                  <h3>Zadaća 3: Interaktivni kalkulator</h3>
+                  <p>Implementacija osnovnih matematičkih operacija i manipulacija DOM elementima pomoću JavaScripta.
+                  </p>
+                </div>
+                <a href="zadaca3.html" class="btn">Otvori zadaću →</a>
+              </div>
+
+            </div>
+
+            <!-- Sekcija: Laboratorijske vježbe -->
+            <h2 class="section-title" id="vjezbe">💻 Laboratorijske vježbe</h2>
+            <div class="grid">
+
+              <!-- Kartica 4 -->
+              <div class="card">
+                <div>
+                  <div class="card-header">
+                    <span class="tag">SQL / Baze</span>
+                    <span class="status-done">● Završeno</span>
+                  </div>
+                  <h3>LV 8: Brisanje podataka (DELETE)</h3>
+                  <p>Rad s tablicama ucenik i proizvod, normalizacija (1NF) i uvjetno brisanje zapisa u SQL-u.</p>
+                </div>
+                <a href="lv8.html" class="btn">Pogledaj rješenje →</a>
+              </div>
+
+              <!-- Kartica 5 -->
+              <div class="card">
+                <div>
+                  <div class="card-header">
+                    <span class="tag">Uskoro</span>
+                    <span class="status-pending">● Zaključano</span>
+                  </div>
+                  <h3>LV 9: Povezivanje PHP-a i MySQL-a</h3>
+                  <p>Prikaz podataka iz baze na web stranici pomoću skriptnog jezika PHP.</p>
+                </div>
